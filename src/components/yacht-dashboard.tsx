@@ -125,7 +125,7 @@ const mockYachts: Yacht[] = [
     rating: 4.6,
     reviews: 78,
     available: true,
-    imageUrl: "https://images.unsplash.com/photo-1535024966711-1f4b0c35f7a7?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1566024287286-457247b70310?w=800&q=80",
     type: "Sailing Yacht",
     length: 50,
     features: ["Captain & Guide", "Snorkeling Tours", "Traditional Cuisine", "Paddleboards"]
@@ -140,7 +140,7 @@ const mockYachts: Yacht[] = [
     rating: 4.9,
     reviews: 45,
     available: true,
-    imageUrl: "https://images.unsplash.com/photo-1583225173950-c6469c6d8b4a?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1580541631950-7282082b53ce?w=800&q=80",
     type: "Motor Yacht",
     length: 42,
     features: ["Captain Included", "Heated Cabin", "Fishing Equipment", "Sauna"]
