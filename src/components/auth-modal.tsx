@@ -68,22 +68,22 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
               {isSignUp ? "Create Account" : "Welcome Back"}
             </h2>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
             >
-              <X className="h-5 w-5 text-gray-500"/>
+              <X className="h-5 w-5 text-gray-500 dark:text-gray-400"/>
             </button>
           </div>
 
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
             {isSignUp
               ? "Sign up to start booking your dream yacht experiences"
               : "Sign in to access your account and bookings"}
@@ -93,18 +93,18 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
           <form onSubmit={handleSubmit} className="space-y-4">
             {isSignUp && (
               <div>
-                <Label htmlFor="name" className="text-sm font-medium text-gray-700">
+                <Label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                   Full Name
                 </Label>
                 <div className="relative mt-1">
-                  <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"/>
+                  <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 dark:text-gray-500"/>
                   <Input
                     id="name"
                     type="text"
                     placeholder="John Doe"
                     value={formData.name}
                     onChange={(e) => handleInputChange("name", e.target.value)}
-                    className={`pl-10 ${errors.name ? "border-red-500" : ""}`}
+                    className={`pl-10 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 ${errors.name ? "border-red-500" : ""}`}
                   />
                 </div>
                 {errors.name && (
@@ -114,18 +114,18 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
             )}
 
             <div>
-              <Label htmlFor="email" className="text-sm font-medium text-gray-700">
+              <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                 Email Address
               </Label>
               <div className="relative mt-1">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"/>
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 dark:text-gray-500"/>
                 <Input
                   id="email"
                   type="email"
                   placeholder="you@example.com"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
-                  className={`pl-10 ${errors.email ? "border-red-500" : ""}`}
+                  className={`pl-10 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 ${errors.email ? "border-red-500" : ""}`}
                 />
               </div>
               {errors.email && (
@@ -134,23 +134,23 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-sm font-medium text-gray-700">
+              <Label htmlFor="password" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                 Password
               </Label>
               <div className="relative mt-1">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"/>
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 dark:text-gray-500"/>
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={(e) => handleInputChange("password", e.target.value)}
-                  className={`pl-10 pr-10 ${errors.password ? "border-red-500" : ""}`}
+                  className={`pl-10 pr-10 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 ${errors.password ? "border-red-500" : ""}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5"/> : <Eye className="h-5 w-5"/>}
                 </button>
@@ -162,18 +162,18 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
 
             {isSignUp && (
               <div>
-                <Label htmlFor="confirmPassword" className="text-sm font-medium text-gray-700">
+                <Label htmlFor="confirmPassword" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                   Confirm Password
                 </Label>
                 <div className="relative mt-1">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400"/>
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 dark:text-gray-500"/>
                   <Input
                     id="confirmPassword"
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
                     value={formData.confirmPassword}
                     onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
-                    className={`pl-10 ${errors.confirmPassword ? "border-red-500" : ""}`}
+                    className={`pl-10 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 ${errors.confirmPassword ? "border-red-500" : ""}`}
                   />
                 </div>
                 {errors.confirmPassword && (
@@ -185,10 +185,10 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
             {!isSignUp && (
               <div className="flex items-center justify-between text-sm">
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" className="rounded border-gray-300"/>
-                  <span className="text-gray-600">Remember me</span>
+                  <input type="checkbox" className="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700"/>
+                  <span className="text-gray-600 dark:text-gray-400">Remember me</span>
                 </label>
-                <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                <a href="#" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">
                   Forgot password?
                 </a>
               </div>
@@ -205,10 +205,10 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-gray-300 dark:border-gray-700"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">Or continue with</span>
+              <span className="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">Or continue with</span>
             </div>
           </div>
 
@@ -217,7 +217,7 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
             <Button
               type="button"
               variant="outline"
-              className="h-11"
+              className="h-11 dark:border-gray-600 dark:hover:bg-gray-700"
               onClick={() => onSuccess()}
             >
               <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">
@@ -243,7 +243,7 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
             <Button
               type="button"
               variant="outline"
-              className="h-11"
+              className="h-11 dark:border-gray-600 dark:hover:bg-gray-700"
               onClick={() => onSuccess()}
             >
               <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
@@ -255,7 +255,7 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
 
           {/* Toggle Sign Up/Sign In */}
           <div className="mt-6 text-center text-sm">
-            <span className="text-gray-600">
+            <span className="text-gray-600 dark:text-gray-400">
               {isSignUp ? "Already have an account?" : "Don't have an account?"}
             </span>
             {" "}
@@ -266,7 +266,7 @@ export function AuthModal({ onClose, onSuccess }: AuthModalProps) {
                 setErrors({});
                 setFormData({ name: "", email: "", password: "", confirmPassword: "" });
               }}
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
             >
               {isSignUp ? "Sign in" : "Sign up"}
             </button>

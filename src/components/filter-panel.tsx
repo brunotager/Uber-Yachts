@@ -46,14 +46,14 @@ export function FilterPanel({ filters, setFilters }: FilterPanelProps) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-md p-6 sticky top-24">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 sticky top-24 border dark:border-gray-700">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-bold text-gray-900">Filters</h3>
+        <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Filters</h3>
         <Button
           variant="ghost"
           size="sm"
           onClick={handleReset}
-          className="text-blue-600 hover:text-blue-700"
+          className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
         >
           Reset
         </Button>
@@ -62,7 +62,7 @@ export function FilterPanel({ filters, setFilters }: FilterPanelProps) {
       <div className="space-y-6">
         {/* Price Range */}
         <div>
-          <Label className="text-sm font-semibold text-gray-900 mb-3 block">
+          <Label className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 block">
             Price Range (per day)
           </Label>
           <div className="px-2">
@@ -76,14 +76,14 @@ export function FilterPanel({ filters, setFilters }: FilterPanelProps) {
             />
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-600">${filters.minPrice}</span>
-            <span className="text-gray-600">${filters.maxPrice}</span>
+            <span className="text-gray-600 dark:text-gray-400">${filters.minPrice}</span>
+            <span className="text-gray-600 dark:text-gray-400">${filters.maxPrice}</span>
           </div>
         </div>
 
         {/* Capacity */}
         <div>
-          <Label className="text-sm font-semibold text-gray-900 mb-3 block">
+          <Label className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 block">
             Minimum Capacity
           </Label>
           <div className="px-2">
@@ -96,14 +96,14 @@ export function FilterPanel({ filters, setFilters }: FilterPanelProps) {
               className="mb-4"
             />
           </div>
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-gray-600 dark:text-gray-400">
             {filters.minCapacity} {filters.minCapacity === 1 ? "guest" : "guests"} minimum
           </div>
         </div>
 
         {/* Yacht Type */}
         <div>
-          <Label className="text-sm font-semibold text-gray-900 mb-3 block">
+          <Label className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 block">
             Yacht Type
           </Label>
           <RadioGroup
@@ -112,25 +112,25 @@ export function FilterPanel({ filters, setFilters }: FilterPanelProps) {
           >
             <div className="flex items-center space-x-2 mb-2">
               <RadioGroupItem value="all" id="all"/>
-              <Label htmlFor="all" className="font-normal cursor-pointer">
+              <Label htmlFor="all" className="font-normal cursor-pointer dark:text-gray-300">
                 All Types
               </Label>
             </div>
             <div className="flex items-center space-x-2 mb-2">
               <RadioGroupItem value="Motor Yacht" id="motor"/>
-              <Label htmlFor="motor" className="font-normal cursor-pointer">
+              <Label htmlFor="motor" className="font-normal cursor-pointer dark:text-gray-300">
                 Motor Yacht
               </Label>
             </div>
             <div className="flex items-center space-x-2 mb-2">
               <RadioGroupItem value="Sailing Yacht" id="sailing"/>
-              <Label htmlFor="sailing" className="font-normal cursor-pointer">
+              <Label htmlFor="sailing" className="font-normal cursor-pointer dark:text-gray-300">
                 Sailing Yacht
               </Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="Catamaran" id="catamaran"/>
-              <Label htmlFor="catamaran" className="font-normal cursor-pointer">
+              <Label htmlFor="catamaran" className="font-normal cursor-pointer dark:text-gray-300">
                 Catamaran
               </Label>
             </div>
@@ -138,8 +138,8 @@ export function FilterPanel({ filters, setFilters }: FilterPanelProps) {
         </div>
 
         {/* Availability */}
-        <div className="flex items-center justify-between pt-4 border-t">
-          <Label htmlFor="available" className="text-sm font-semibold text-gray-900">
+        <div className="flex items-center justify-between pt-4 border-t dark:border-gray-700">
+          <Label htmlFor="available" className="text-sm font-semibold text-gray-900 dark:text-gray-100">
             Show Available Only
           </Label>
           <Switch

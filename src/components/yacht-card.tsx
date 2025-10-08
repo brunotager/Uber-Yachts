@@ -29,10 +29,10 @@ interface YachtCardProps {
 
 export function YachtCard({ yacht, isFavorite, onToggleFavorite, onBook }: YachtCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group border dark:border-gray-700">
       {/* Image */}
       <div className="relative">
-        <div className="aspect-video relative overflow-hidden bg-gray-200">
+        <div className="aspect-video relative overflow-hidden bg-gray-200 dark:bg-gray-700">
           <img
             src={yacht.imageUrl}
             alt={yacht.name}
@@ -44,10 +44,10 @@ export function YachtCard({ yacht, isFavorite, onToggleFavorite, onBook }: Yacht
         {/* Favorite Button */}
         <button
           onClick={() => onToggleFavorite(yacht.id)}
-          className="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-all shadow-lg"
+          className="absolute top-3 right-3 p-2 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full hover:bg-white dark:hover:bg-gray-800 transition-all shadow-lg"
         >
           <Heart
-            className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : "text-gray-600"}`}
+            className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : "text-gray-600 dark:text-gray-300"}`}
           />
         </button>
 
@@ -55,7 +55,7 @@ export function YachtCard({ yacht, isFavorite, onToggleFavorite, onBook }: Yacht
         <div className="absolute top-3 left-3">
           <Badge
             variant={yacht.available ? "default" : "secondary"}
-            className={yacht.available ? "bg-green-500 hover:bg-green-600" : "bg-gray-500"}
+            className={yacht.available ? "bg-green-500 hover:bg-green-600" : "bg-gray-500 dark:bg-gray-600"}
           >
             {yacht.available ? "Available" : "Booked"}
           </Badge>
@@ -66,25 +66,25 @@ export function YachtCard({ yacht, isFavorite, onToggleFavorite, onBook }: Yacht
       <div className="p-5">
         <div className="flex items-start justify-between mb-2">
           <div className="flex-1">
-            <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               {yacht.name}
             </h3>
-            <div className="flex items-center gap-1 text-sm text-gray-600 mb-2">
+            <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 mb-2">
               <MapPin className="h-4 w-4"/>
               <span>{yacht.location}</span>
             </div>
           </div>
-          <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-lg">
+          <div className="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 rounded-lg">
             <Star className="h-4 w-4 fill-yellow-400 text-yellow-400"/>
-            <span className="text-sm font-semibold text-gray-900">{yacht.rating}</span>
-            <span className="text-xs text-gray-600">({yacht.reviews})</span>
+            <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{yacht.rating}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">({yacht.reviews})</span>
           </div>
         </div>
 
-        <p className="text-sm text-gray-600 mb-3">{yacht.provider}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{yacht.provider}</p>
 
         {/* Yacht Details */}
-        <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
+        <div className="flex items-center gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
           <div className="flex items-center gap-1">
             <Users className="h-4 w-4"/>
             <span>{yacht.capacity} guests</span>
@@ -93,7 +93,7 @@ export function YachtCard({ yacht, isFavorite, onToggleFavorite, onBook }: Yacht
             <Anchor className="h-4 w-4"/>
             <span>{yacht.length}ft</span>
           </div>
-          <Badge variant="outline" className="text-xs">
+          <Badge variant="outline" className="text-xs dark:border-gray-600 dark:text-gray-300">
             {yacht.type}
           </Badge>
         </div>
@@ -103,26 +103,26 @@ export function YachtCard({ yacht, isFavorite, onToggleFavorite, onBook }: Yacht
           {yacht.features.slice(0, 3).map((feature, index) => (
             <span
               key={index}
-              className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full"
+              className="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2 py-1 rounded-full"
             >
               {feature}
             </span>
           ))}
           {yacht.features.length > 3 && (
-            <span className="text-xs text-gray-500 px-2 py-1">
+            <span className="text-xs text-gray-500 dark:text-gray-400 px-2 py-1">
               +{yacht.features.length - 3} more
             </span>
           )}
         </div>
 
         {/* Price and Book Button */}
-        <div className="flex items-center justify-between pt-4 border-t">
+        <div className="flex items-center justify-between pt-4 border-t dark:border-gray-700">
           <div>
             <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-bold text-gray-900">
+              <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                 ${yacht.pricePerDay.toLocaleString()}
               </span>
-              <span className="text-sm text-gray-600">/day</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">/day</span>
             </div>
           </div>
           <Button
